@@ -1,0 +1,54 @@
+# depslib dependency file v1.0
+1779151918 source:e:\escritorio\topicos de programacion 2026\tp\tp_topicos\main.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	"GBT/gbt.h"
+	"tablero.h"
+	"tetromino.h"
+	"render.h"
+
+1776646998 e:\escritorio\topicos de programacion 2026\tp\tp_topicos\gbt_v2026.1c.01\include\gbt\gbt.h
+	"gbt_entrada.h"
+	"gbt_graficos.h"
+	"gbt_logger.h"
+	"gbt_temporizador.h"
+	"gbt_vector.h"
+
+1776646998 e:\escritorio\topicos de programacion 2026\tp\tp_topicos\gbt_v2026.1c.01\include\gbt\gbt_entrada.h
+	<stdint.h>
+
+1776646998 e:\escritorio\topicos de programacion 2026\tp\tp_topicos\gbt_v2026.1c.01\include\gbt\gbt_graficos.h
+	<stdint.h>
+
+1776646998 e:\escritorio\topicos de programacion 2026\tp\tp_topicos\gbt_v2026.1c.01\include\gbt\gbt_logger.h
+
+1776646998 e:\escritorio\topicos de programacion 2026\tp\tp_topicos\gbt_v2026.1c.01\include\gbt\gbt_temporizador.h
+	<stdint.h>
+
+1776646998 e:\escritorio\topicos de programacion 2026\tp\tp_topicos\gbt_v2026.1c.01\include\gbt\gbt_vector.h
+	<stdlib.h>
+	<stdint.h>
+
+1779149584 source:e:\escritorio\topicos de programacion 2026\tp\tp_topicos\tablero.c
+	<stdio.h>
+	<stdlib.h>
+	"tablero.h"
+
+1779149584 e:\escritorio\topicos de programacion 2026\tp\tp_topicos\tablero.h
+
+1779148357 e:\escritorio\topicos de programacion 2026\tp\tp_topicos\tetromino.h
+	<stdint.h>
+
+1779148650 source:e:\escritorio\topicos de programacion 2026\tp\tp_topicos\tetromino.c
+	<stdlib.h>
+	"tetromino.h"
+
+1779151609 e:\escritorio\topicos de programacion 2026\tp\tp_topicos\render.h
+	"tablero.h"
+	"tetromino.h"
+
+1779151609 source:e:\escritorio\topicos de programacion 2026\tp\tp_topicos\render.c
+	"render.h"
+	"GBT/gbt.h"
+
