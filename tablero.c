@@ -23,6 +23,20 @@ int** crearTablero(int filas, int columnas) {
     return tablero;
 }
 
+void inicializarTablero(
+    int** tablero,
+    int filas,
+    int columnas)
+{
+    for (int i = 0; i < filas; i++)
+    {
+        for (int j = 0; j < columnas; j++)
+        {
+            tablero[i][j] = 0;
+        }
+    }
+}
+
 // Imprimir
 void imprimirTablero(int** tablero, int filas, int columnas) {
     for (int i = 0; i < filas; i++) {
@@ -52,13 +66,14 @@ int esFilaCompleta(int* fila, int columnas) {
 
 // Eliminar fila con punteros
 void eliminarFila(int** tablero, int fila, int filas, int columnas) {
-    int* aux = tablero[fila];
+    int* temp = tablero[fila];
 
-    for (int i = fila; i > 0; i--) {
+    for (int i = fila; i > 0; i--)
+        {
         tablero[i] = tablero[i - 1];
-    }
+        }
 
-    tablero[0] = aux;
+    tablero[0] = temp;
 
     for (int j = 0; j < columnas; j++) {
         tablero[0][j] = 0;

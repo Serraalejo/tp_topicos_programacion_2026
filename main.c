@@ -7,6 +7,7 @@
 #include "tablero.h"
 #include "tetromino.h"
 #include "render.h"
+#include "juego.h"
 
 int main()
 {
@@ -38,6 +39,7 @@ gbt_aplicar_paleta(NULL, 0, GBT_FORMATO_888);
     Tetromino siguiente = crearTetrominoAleatorio();
 
     int jugando = 1;
+    int pausa = 0;
     int score = 0;
     int nivel = 1;
     double velocidad = 0.5;
@@ -47,18 +49,30 @@ gbt_aplicar_paleta(NULL, 0, GBT_FORMATO_888);
 
     while (jugando) {
 
-        // =========================
-        // INPUT
-        // =========================
 
-        // actualizar teclado/eventos
-gbt_procesar_entrada();
+    // actualizar teclado/eventos
+    gbt_procesar_entrada();
 
 
 // =========================
 // INPUT
 // =========================
 
+// pausa
+
+if (gbt_tecla_presionada(GBTK_p))
+{
+    pausa = !pausa;
+}
+
+if (gbt_tecla_presionada(GBTK_r))
+{
+    reiniciarJuego(tablero, &actual, &siguiente, &score, &nivel);
+    velocidad = 0.5;
+    gbt_temporizador_destruir(gravedad);
+
+    gravedad = gbt_temporizador_crear(velocidad);
+}
 
 // izquierda
 if (gbt_tecla_presionada(GBTK_a) ||
@@ -141,7 +155,7 @@ if (gbt_tecla_presionada(GBTK_ESCAPE) ||
 
 
 
-        if (gbt_temporizador_consumir(gravedad)) {
+        if (!pausa && gbt_temporizador_consumir(gravedad)) {
 
     // intentar bajar
     if (esMovimientoValido(
@@ -236,7 +250,7 @@ if (nuevoNivel != nivel) {
 
 
 
-        dibujarTablero(tablero, actual, siguiente);
+        dibujarTablero(tablero, actual, siguiente, pausa);
         printf("Score: %d\n", score);
         printf("Nivel: %d\n", nivel);
 

@@ -52,3 +52,85 @@
 	"render.h"
 	"GBT/gbt.h"
 
+1779376122 source:e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\main.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	"GBT/gbt.h"
+	"tablero.h"
+	"tetromino.h"
+	"render.h"
+	"juego.h"
+
+1779370739 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\gbt_v2026.1c.01\include\gbt\gbt.h
+	"gbt_entrada.h"
+	"gbt_graficos.h"
+	"gbt_logger.h"
+	"gbt_temporizador.h"
+	"gbt_vector.h"
+
+1779370739 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\gbt_v2026.1c.01\include\gbt\gbt_entrada.h
+	<stdint.h>
+
+1779370739 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\gbt_v2026.1c.01\include\gbt\gbt_graficos.h
+	<stdint.h>
+
+1779370739 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\gbt_v2026.1c.01\include\gbt\gbt_logger.h
+
+1779370739 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\gbt_v2026.1c.01\include\gbt\gbt_temporizador.h
+	<stdint.h>
+
+1779370739 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\gbt_v2026.1c.01\include\gbt\gbt_vector.h
+	<stdlib.h>
+	<stdint.h>
+
+1779370739 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\tablero.h
+
+1779370739 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\tetromino.h
+	<stdint.h>
+
+1779373773 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\render.h
+	"tablero.h"
+	"tetromino.h"
+
+1779376121 source:e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\render.c
+	"render.h"
+	"GBT/gbt.h"
+
+1779370739 source:e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\tetromino.c
+	<stdlib.h>
+	"tetromino.h"
+
+1779376235 source:e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\tablero.c
+	<stdio.h>
+	<stdlib.h>
+	"tablero.h"
+
+1779374339 source:e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\menu.c
+	"menu.h"
+	"GBT/gbt.h"
+
+1779374339 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\menu.h
+
+1779374791 source:e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\ranking.c
+	<stdio.h>
+	<string.h>
+	"ranking.h"
+
+1779374791 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\ranking.h
+
+1779374791 source:e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\save.c
+	<stdio.h>
+	"save.h"
+	"tablero.h"
+
+1779374791 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\save.h
+	"tetromino.h"
+
+1779376121 source:e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\juego.c
+	"juego.h"
+	"tablero.h"
+
+1779376122 e:\escritorio\topicos de programacion 2026\tp topicos clonado en git hub\tp_topicos_programacion_2026\juego.h
+	"tetromino.h"
+

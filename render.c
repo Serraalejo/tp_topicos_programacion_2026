@@ -3,7 +3,6 @@
 
 #define TAM_BLOQUE 20
 
-
 // colores
 #define NEGRO 0
 #define COLOR_FANTASMA 8
@@ -111,10 +110,21 @@ void dibujarGrid()
 
 
 // dibujar todo
-void dibujarTablero(int** tablero, Tetromino actual, Tetromino siguiente)
+void dibujarTablero(int** tablero, Tetromino actual, Tetromino siguiente, int pausa)
 {
     // limpiar pantalla
     gbt_borrar_backbuffer(NEGRO);
+
+    if (pausa)
+    {
+    dibujarRectangulo(  //hay que hacer con gbt
+        40,
+        150,
+        120,
+        40,
+        15
+        );
+    }
 
     // =========================
     // BORDE TABLERO
@@ -232,6 +242,7 @@ dibujarRectangulo(
             }
         }
     }
+
 
     // mostrar pantalla
     gbt_volcar_backbuffer();

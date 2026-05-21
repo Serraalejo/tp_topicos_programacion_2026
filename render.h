@@ -4,6 +4,6 @@
 #include "tablero.h"
 #include "tetromino.h"
 
-void dibujarTablero(int** tablero, Tetromino actual, Tetromino siguiente);
+void dibujarTablero(int** tablero, Tetromino actual, Tetromino siguiente, int pausa);
 
 #endif // RENDER_H_INCLUDED
