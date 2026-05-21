@@ -13,5 +13,7 @@ void guardarRanking(
     int score
 );
 
+void mostrarRanking();
+
 
 #endif // RANKING_H_INCLUDED

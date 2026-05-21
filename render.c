@@ -1,5 +1,6 @@
 #include "render.h"
 #include "GBT/gbt.h"
+#include <stdio.h>
 
 #define TAM_BLOQUE 20
 
@@ -110,10 +111,25 @@ void dibujarGrid()
 
 
 // dibujar todo
-void dibujarTablero(int** tablero, Tetromino actual, Tetromino siguiente, int pausa)
+void dibujarTablero(int** tablero, Tetromino actual, Tetromino siguiente, int pausa, int score, int nivel)
 {
     // limpiar pantalla
     gbt_borrar_backbuffer(NEGRO);
+
+    char texto[50];
+
+    sprintf(texto, "SCORE");
+    dibujarTexto(260, 10, texto, 15);
+
+    sprintf(texto, "%d", score);
+    dibujarTexto(280, 35, texto, 14);
+
+    sprintf(texto, "LEVEL");
+    dibujarTexto(260, 80, texto, 15);
+
+    sprintf(texto, "%d", nivel);
+    dibujarTexto(280, 105, texto, 11);
+
 
     if (pausa)
     {
@@ -225,8 +241,9 @@ dibujarRectangulo(
     // NEXT PIECE
     // =========================
 
-    int offsetX = 250;
-    int offsetY = 50;
+    dibujarTexto(260, 140, "NEXT", 15);
+    int offsetX = 280;
+    int offsetY = 170;
 
     for (int i = 0; i < TAM; i++) {
 
@@ -244,8 +261,529 @@ dibujarRectangulo(
     }
 
 
+    if (pausa)
+{
+    dibujarTexto(70, 180, "PAUSA", 15);
+}
+
     // mostrar pantalla
     gbt_volcar_backbuffer();
 
 }
+
+
+void dibujarLetra(
+    int x,
+    int y,
+    char letra,
+    uint8_t color)
+{
+    switch(letra)
+    {
+        case 'P':
+
+            for(int i=0;i<20;i++)
+            {
+                gbt_dibujar_pixel(x, y+i, color);
+            }
+
+            for(int i=0;i<10;i++)
+            {
+                gbt_dibujar_pixel(x+i, y, color);
+                gbt_dibujar_pixel(x+i, y+10, color);
+            }
+
+            for(int i=0;i<10;i++)
+            {
+                gbt_dibujar_pixel(x+10, y+i, color);
+            }
+
+        break;
+
+        case 'L':
+
+            for(int i=0;i<20;i++)
+            {
+                gbt_dibujar_pixel(x, y+i, color);
+            }
+
+            for(int i=0;i<12;i++)
+            {
+                gbt_dibujar_pixel(x+i, y+20, color);
+            }
+
+        break;
+
+        case 'A':
+
+            for(int i=0;i<20;i++)
+            {
+                gbt_dibujar_pixel(x, y+i, color);
+                gbt_dibujar_pixel(x+10, y+i, color);
+            }
+
+            for(int i=0;i<10;i++)
+            {
+                gbt_dibujar_pixel(x+i, y, color);
+                gbt_dibujar_pixel(x+i, y+10, color);
+            }
+
+        break;
+
+        case 'Y':
+
+            for(int i=0;i<10;i++)
+            {
+                gbt_dibujar_pixel(x+i, y+i, color);
+                gbt_dibujar_pixel(x+20-i, y+i, color);
+            }
+
+            for(int i=10;i<20;i++)
+            {
+                gbt_dibujar_pixel(x+10, y+i, color);
+            }
+
+        break;
+
+        case 'O':
+
+            for(int i=0;i<20;i++)
+            {
+                gbt_dibujar_pixel(x, y+i, color);
+                gbt_dibujar_pixel(x+10, y+i, color);
+            }
+
+            for(int i=0;i<10;i++)
+            {
+                gbt_dibujar_pixel(x+i, y, color);
+                gbt_dibujar_pixel(x+i, y+20, color);
+            }
+
+        break;
+
+        case 'D':
+
+            for(int i=0;i<20;i++)
+            {
+                gbt_dibujar_pixel(x, y+i, color);
+                gbt_dibujar_pixel(x+10, y+i, color);
+            }
+
+            for(int i=0;i<10;i++)
+            {
+                gbt_dibujar_pixel(x+i, y, color);
+                gbt_dibujar_pixel(x+i, y+20, color);
+            }
+
+        break;
+
+        case 'E':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+10, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+break;
+
+case 'M':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+        gbt_dibujar_pixel(x+14, y+i, color);
+    }
+
+    for(int i=0;i<8;i++)
+    {
+        gbt_dibujar_pixel(x+i, y+i, color);
+        gbt_dibujar_pixel(x+14-i, y+i, color);
+    }
+
+break;
+
+    case 'N':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+        gbt_dibujar_pixel(x+12, y+i, color);
+    }
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(
+            x + (i/2),
+            y + i,
+            color
+        );
+    }
+
+break;
+
+case 'R':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+10, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+10, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y+10+i, color);
+    }
+
+break;
+
+    case 'T':
+
+    for(int i=0;i<12;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+    }
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x+6, y+i, color);
+    }
+
+break;
+
+case 'C':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+break;
+
+case 'G':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+    for(int i=5;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y+10, color);
+    }
+
+    for(int i=10;i<20;i++)
+    {
+        gbt_dibujar_pixel(x+10, y+i, color);
+    }
+
+break;
+
+    case 'X':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x + (i/2), y+i, color);
+        gbt_dibujar_pixel(x + 10 - (i/2), y+i, color);
+    }
+
+break;
+
+case 'Z':
+
+    for(int i=0;i<12;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x+10-(i/2), y+i, color);
+    }
+
+break;
+
+case '1':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x+5, y+i, color);
+    }
+
+break;
+
+case '2':
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+10, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+10, y+i, color);
+    }
+
+    for(int i=10;i<20;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+    }
+
+break;
+
+case 'S':
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+10, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+    }
+
+    for(int i=10;i<20;i++)
+    {
+        gbt_dibujar_pixel(x+10, y+i, color);
+    }
+
+break;
+
+    case 'V':
+
+    for(int i=0;i<15;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+        gbt_dibujar_pixel(x+12, y+i, color);
+    }
+
+    gbt_dibujar_pixel(x+1, y+15, color);
+    gbt_dibujar_pixel(x+11, y+15, color);
+
+    gbt_dibujar_pixel(x+2, y+16, color);
+    gbt_dibujar_pixel(x+10, y+16, color);
+
+    gbt_dibujar_pixel(x+3, y+17, color);
+    gbt_dibujar_pixel(x+9, y+17, color);
+
+    gbt_dibujar_pixel(x+4, y+18, color);
+    gbt_dibujar_pixel(x+8, y+18, color);
+
+    gbt_dibujar_pixel(x+5, y+19, color);
+    gbt_dibujar_pixel(x+7, y+19, color);
+
+    gbt_dibujar_pixel(x+6, y+20, color);
+
+break;
+
+    case '0':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+        gbt_dibujar_pixel(x+10, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+break;
+
+    case '3':
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+10, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x+10, y+i, color);
+    }
+
+break;
+
+
+    case '4':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x+10, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y+10, color);
+    }
+
+break;
+
+    case '5':
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+10, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+    }
+
+    for(int i=10;i<20;i++)
+    {
+        gbt_dibujar_pixel(x+10, y+i, color);
+    }
+
+break;
+
+    case '6':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+10, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+    for(int i=10;i<20;i++)
+    {
+        gbt_dibujar_pixel(x+10, y+i, color);
+    }
+
+break;
+
+    case '7':
+
+    for(int i=0;i<12;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+    }
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x+10-(i/2), y+i, color);
+    }
+
+break;
+
+    case '8':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+        gbt_dibujar_pixel(x+10, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+10, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+break;
+
+    case '9':
+
+    for(int i=0;i<20;i++)
+    {
+        gbt_dibujar_pixel(x+10, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x, y+i, color);
+    }
+
+    for(int i=0;i<10;i++)
+    {
+        gbt_dibujar_pixel(x+i, y, color);
+        gbt_dibujar_pixel(x+i, y+10, color);
+        gbt_dibujar_pixel(x+i, y+20, color);
+    }
+
+break;
+
+    }
+
+
+
+}
+
+
+void dibujarTexto(
+    int x,
+    int y,
+    char texto[],
+    uint8_t color)
+{
+    int offset = 0;
+
+    for (int i = 0; texto[i] != '\0'; i++)
+    {
+        dibujarLetra(
+            x + offset,
+            y,
+            texto[i],
+            color
+        );
+
+        offset += 14;
+    }
+}
+
+
+
 

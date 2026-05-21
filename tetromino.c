@@ -90,10 +90,6 @@ Tetromino crearTetrominoAleatorio() {
     return t;
 }
 
-void dibujarTetromino(int** tablero, Tetromino t, int filas, int columnas)
-{
-    // ESTA FUNCIÓN YA NO SE USA
-}
 
 
 int esMovimientoValido(int** tablero, Tetromino t, int nuevaX, int nuevaY, int filas, int columnas)

@@ -13,9 +13,8 @@ typedef struct {
 
 } EstadoPartida;
 
-void guardarPartida(
-    int** tablero,
-    EstadoPartida estado
-);
+void guardarPartida(int** tablero, EstadoPartida estado);
+
+int cargarPartida(int** tablero, EstadoPartida* estado);
 
 #endif // SAVE_H_INCLUDED

@@ -8,6 +8,8 @@
 #include "tetromino.h"
 #include "render.h"
 #include "juego.h"
+#include "menu.h"
+#include "save.h"
 
 int main()
 {
@@ -20,15 +22,19 @@ int main()
     }
 
     // crear ventana
-    if (gbt_crear_ventana("Tetris", 350, 400, 2) != 0) {
 
-    printf("Error creando ventana\n");
+    if (gbt_crear_ventana("Tetris", 400, 400, 2) != 0)
+        {
 
-    return 1;
-}
+        printf("Error creando ventana\n");
 
-// aplicar paleta VGA
-gbt_aplicar_paleta(NULL, 0, GBT_FORMATO_888);
+        return 1;
+        }
+
+    // aplicar paleta VGA
+    gbt_aplicar_paleta(NULL, 0, GBT_FORMATO_888);
+
+    int opcion = mostrarMenu();
 
     int** tablero = crearTablero(FILAS, COLUMNAS);
 
@@ -38,16 +44,33 @@ gbt_aplicar_paleta(NULL, 0, GBT_FORMATO_888);
 
     Tetromino siguiente = crearTetrominoAleatorio();
 
+
     int jugando = 1;
     int pausa = 0;
     int score = 0;
     int nivel = 1;
+
+    if (opcion == 2)
+    {
+    EstadoPartida estado;
+
+    if (cargarPartida(tablero, &estado))
+        {
+        score = estado.score;
+        nivel = estado.nivel;
+        actual = estado.actual;
+        siguiente = estado.siguiente;
+        }
+    }
+
     double velocidad = 0.5;
 
-    tGBT_Temporizador* gravedad =
-    gbt_temporizador_crear(velocidad);
 
-    while (jugando) {
+
+    tGBT_Temporizador* gravedad = gbt_temporizador_crear(velocidad);
+
+    while (jugando)
+        {
 
 
     // actualizar teclado/eventos
@@ -146,11 +169,50 @@ if (gbt_tecla_presionada(GBTK_w) ||
 }
 
 
-// salir
-if (gbt_tecla_presionada(GBTK_ESCAPE) ||
-    gbt_tecla_presionada(GBTK_q)) {
+// HARD DROP
+if (gbt_tecla_presionada(GBTK_ESPACIO))
+{
+    while (esMovimientoValido(tablero, actual, actual.x + 1, actual.y, FILAS, COLUMNAS))
+    {
+        actual.x++;
+    }
+}
 
+
+// salir
+if (gbt_tecla_presionada(GBTK_ESCAPE) || gbt_tecla_presionada(GBTK_q))
+    {
     jugando = 0;
+    }
+
+// guardar partida
+if (gbt_tecla_presionada(GBTK_k))
+{
+    EstadoPartida estado;
+
+    estado.score = score;
+    estado.nivel = nivel;
+    estado.actual = actual;
+    estado.siguiente = siguiente;
+
+    guardarPartida(tablero, estado);
+}
+
+// cargar partida
+if (gbt_tecla_presionada(GBTK_l))
+{
+    EstadoPartida estado;
+
+    cargarPartida(
+        tablero,
+        &estado
+    );
+
+    score = estado.score;
+    nivel = estado.nivel;
+
+    actual = estado.actual;
+    siguiente = estado.siguiente;
 }
 
 
@@ -250,15 +312,19 @@ if (nuevoNivel != nivel) {
 
 
 
-        dibujarTablero(tablero, actual, siguiente, pausa);
-        printf("Score: %d\n", score);
-        printf("Nivel: %d\n", nivel);
+        dibujarTablero(tablero, actual, siguiente, pausa, score, nivel);
 
         // FPS estable
         gbt_esperar(16);
     }
 
-    printf("GAME OVER\n");
+    gbt_borrar_backbuffer(0);
+
+    dibujarTexto(120, 180, "GAME OVER", 12);
+
+    gbt_volcar_backbuffer();
+
+    gbt_esperar(3000);
 
     liberarTablero(tablero, FILAS);
 
